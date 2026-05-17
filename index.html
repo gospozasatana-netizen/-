@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Все учебные приложения — единый портал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1F6E8C, #2E8A99);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .sub {
+            color: #2c5f7a;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.8rem;
+        }
+        .app-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+            text-decoration: none;
+            color: #1a2c3e;
+        }
+        .app-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+            border-color: rgba(46,138,153,0.2);
+        }
+        .emoji-icon {
+            font-size: 2.4rem;
+            min-width: 55px;
+            text-align: center;
+        }
+        .app-info {
+            flex: 1;
+        }
+        .app-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.2rem;
+        }
+        .app-desc {
+            font-size: 0.75rem;
+            color: #5b7c93;
+        }
+        .qr-section {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            margin-top: 1rem;
+            border: 1px solid rgba(46,138,153,0.2);
+        }
+        .qr-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .qr-title span {
+            background: #1F6E8C10;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: normal;
+            color: #1F6E8C;
+        }
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.2rem 0;
+            min-height: 180px;
+        }
+        #qr-img {
+            background: white;
+            padding: 10px;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 180px;
+            width: 100%;
+            height: auto;
+        }
+        .info-text {
+            background: #eef2fa;
+            padding: 0.8rem;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            color: #2c5f7a;
+            margin-top: 1rem;
+        }
+        .info-text code {
+            background: #dce3ed;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-family: monospace;
+        }
+        .btn-copy {
+            background: #2E8A99;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.15s;
+        }
+        .btn-copy:hover {
+            background: #1F6E8C;
+            transform: scale(0.97);
+        }
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            color: #5b7c93;
+        }
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem;
+            }
+            .app-card {
+                padding: 0.8rem;
+            }
+            .emoji-icon {
+                font-size: 2rem;
+                min-width: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 Smart Learning Hub</h1>
+        <div class="sub">Все инструменты для учёбы — в одном месте</div>
+    </div>
+
+    <div class="apps-grid">
+        <!-- Duolingo -->
+        <a href="https://www.duolingo.com/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🦉</div>
+            <div class="app-info"><div class="app-name">Duolingo</div><div class="app-desc">Изучение языков с игровым подходом</div></div>
+        </a>
+        <!-- Lingualeo (исправлено с Linguleo) -->
+        <a href="https://lingualeo.com/ru/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🦁</div>
+            <div class="app-info"><div class="app-name">Lingualeo</div><div class="app-desc">Английский онлайн с интересными материалами</div></div>
+        </a>
+        <!-- Memrise -->
+        <a href="https://www.memrise.com/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🌱</div>
+            <div class="app-info"><div class="app-name">Memrise</div><div class="app-desc">Запоминание слов с помощью видео и флеш-карт</div></div>
+        </a>
+        <!-- Paperclips (использую paperclips.app - карточки/помощник) -->
+        <a href="https://paperclips.app/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">📎</div>
+            <div class="app-info"><div class="app-name">Paperclips</div><div class="app-desc">Создание карточек и умных заметок</div></div>
+        </a>
+        <!-- Quizlet -->
+        <a href="https://quizlet.com/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">📇</div>
+            <div class="app-info"><div class="app-name">Quizlet</div><div class="app-desc">Флеш-карты, тесты и режимы заучивания</div></div>
+        </a>
+        <!-- Wolfram Alpha -->
+        <a href="https://www.wolframalpha.com/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🧮</div>
+            <div class="app-info"><div class="app-name">Wolfram Alpha</div><div class="app-desc">Вычисления, знания, графики и ответы</div></div>
+        </a>
+        <!-- Examer (examer.ru) -->
+        <a href="https://examer.ru/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">📝</div>
+            <div class="app-info"><div class="app-name">Examer</div><div class="app-desc">Подготовка к ЕГЭ и экзаменам</div></div>
+        </a>
+        <!-- yaGPT (Яндекс GPT) -->
+        <a href="https://yandex.ru/project/yagpt/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🤖</div>
+            <div class="app-info"><div class="app-name">YaGPT</div><div class="app-desc">Нейросеть Яндекса для текстов и идей</div></div>
+        </a>
+        <!-- Perplexity AI -->
+        <a href="https://www.perplexity.ai/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🔍</div>
+            <div class="app-info"><div class="app-name">Perplexity AI</div><div class="app-desc">Поиск с ответами на естественном языке</div></div>
+        </a>
+        <!-- Yonote (предполагаемый сервис заметок, yonote.app) -->
+        <a href="https://yonote.app/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">📓</div>
+            <div class="app-info"><div class="app-name">Yonote</div><div class="app-desc">Структурированные заметки и базы знаний</div></div>
+        </a>
+        <!-- Explain Like I'm Five (Reddit) -->
+        <a href="https://www.reddit.com/r/explainlikeimfive/" class="app-card" target="_blank" rel="noopener noreferrer">
+            <div class="emoji-icon">🧒</div>
+            <div class="app-info"><div class="app-name">Explain like I'm 5</div><div class="app-desc">Простые объяснения сложных вещей</div></div>
+        </a>
+    </div>
+
+    <div class="qr-section">
+        <div class="qr-title">
+            📱 QR‑код на эту страницу
+            <span>отсканируй — и все ссылки под рукой</span>
+        </div>
+        <div class="qr-container" id="qrContainer">
+            <img id="qr-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23f0f0f0'/%3E%3Ctext x='50%25' y='50%25' font-size='12' fill='%23666' text-anchor='middle' dy='.3em'%3EQR код появится после публикации%3C/text%3E%3C/svg%3E" alt="QR-код будет сгенерирован автоматически">
+        </div>
+        <button class="btn-copy" id="copyUrlBtn">📋 Скопировать ссылку на страницу</button>
+        <div class="info-text" id="qrInfo">
+            💡 <strong>Как это работает:</strong> QR-код создаётся автоматически из адреса, по которому открыта страница. <br>
+            • Если вы видите этот текст локально (<code>file://</code>) — загрузите HTML на любой хостинг (GitHub Pages, Netlify, хостинг для статики).<br>
+            • После публикации QR-код станет рабочим и будет вести прямо на этот портал со всеми ссылками.
+        </div>
+    </div>
+    <footer>⚡ Единая страница со всеми приложениями — пользуйся учёбой с комфортом</footer>
+</div>
+
+<script>
+    (function() {
+        const currentUrl = window.location.href;
+        const qrImg = document.getElementById('qr-img');
+        const copyBtn = document.getElementById('copyUrlBtn');
+        const infoDiv = document.getElementById('qrInfo');
+
+        // Функция генерации QR через API qrserver (просто, надёжно)
+        function updateQrCode(url) {
+            if (!url || url === 'about:blank' || url.startsWith('file://')) {
+                // если локально или некорректно — показываем заглушку
+                qrImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23ffe6e6'/%3E%3Ctext x='50%25' y='50%25' font-size='11' fill='%23a00' text-anchor='middle' dy='.3em'%3EЗагрузите страницу в интернет%3C/text%3E%3C/svg%3E";
+                if(infoDiv) infoDiv.innerHTML = '⚠️ <strong>Локальный файл.</strong> QR-код заработает только после публикации страницы на реальном сайте (http/https). Скопируйте HTML и разместите на GitHub Pages, Netlify или любом другом хостинге.';
+                return;
+            }
+            // генерируем QR через быстрый сервис
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
+            qrImg.src = qrApiUrl;
+            if(infoDiv) infoDiv.innerHTML = '✅ <strong>QR-код активен!</strong> Наведите камеру — он ведёт прямо на этот портал. Вы можете сохранить изображение или поделиться ссылкой.';
+        }
+
+        // копирование текущего URL
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(currentUrl).then(() => {
+                    const originalText = copyBtn.innerText;
+                    copyBtn.innerText = '✅ Скопировано!';
+                    setTimeout(() => {
+                        copyBtn.innerText = originalText;
+                    }, 2000);
+                }).catch(() => {
+                    alert('Не удалось скопировать, но адрес: ' + currentUrl);
+                });
+            });
+        }
+
+        // основной запуск — генерируем QR для текущего URL
+        updateQrCode(currentUrl);
+    })();
+</script>
+</body>
+</html>
